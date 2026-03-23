@@ -1,10 +1,11 @@
 ---
 - name: Instalar Apache en EC2
   hosts: localhost
+  connection: local
   become: yes
   tasks:
     - name: Instalar Apache
-      yum:
+      dnf:
         name: httpd
         state: present
 
