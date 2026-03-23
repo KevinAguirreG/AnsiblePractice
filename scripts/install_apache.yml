@@ -1,0 +1,20 @@
+---
+- name: Instalar Apache en EC2
+  hosts: localhost
+  become: yes
+  tasks:
+    - name: Instalar Apache
+      yum:
+        name: httpd
+        state: present
+
+    - name: Iniciar y habilitar Apache
+      service:
+        name: httpd
+        state: started
+        enabled: yes
+
+    - name: Crear página de inicio
+      copy:
+        content: "<h1>Hola desde AWS Systems Manager y Ansible</h1>"
+        dest: /var/www/html/index.html
